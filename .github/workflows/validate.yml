@@ -4,9 +4,18 @@ on:
   push:
     paths:
       - 'workflows/**'
+      - '.github/workflows/validate.yml'
   pull_request:
     paths:
       - 'workflows/**'
+      - '.github/workflows/validate.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   validate:
