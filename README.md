@@ -168,12 +168,13 @@ Before importing this workflow you need:
 ## 📁 Repository Structure
 
 ```
-n8n-workflows/
+Stock-Market-Monitor/
 ├── workflows/
 │   └── Stock Market Monitor - Gemini AI + Gmail.json   # n8n workflow file
 ├── .github/
+│   ├── dependabot.yml                                   # Weekly GitHub Actions dependency updates
 │   └── workflows/
-│       └── validate.yml                                 # CI: JSON lint + secrets scan
+│       └── validate.yml                                 # CI: JSON lint, secrets & placeholder scan (read-only permissions)
 ├── .gitignore
 └── README.md                                            # This file
 ```
