@@ -1,6 +1,6 @@
 # 📈 Stock Market Monitor — Oversold & Overbought Screener
 
-> An automated n8n workflow that screens 258 stocks across US, EU, and UK
+> An automated n8n workflow that screens 260 stocks across US, EU, and UK
 > markets daily, calculates 180-day SMA deviation and RSI-14, generates an
 > AI-powered investment summary via Google Gemini, and delivers a formatted
 > HTML report to your inbox every weekday morning.
@@ -32,7 +32,7 @@ waiting in your inbox before the market opens.
 # Settings → Import Workflow → Upload file
 ```
 
-Upload `Stock Market Monitor - Gemini AI + Gmail.json` from this repository.
+Upload `workflows/Stock Market Monitor - Gemini AI + Gmail.json` from this repository.
 
 ### 2. Configure your credentials
 
@@ -66,7 +66,7 @@ The workflow will now run automatically at **8:00 AM every weekday**.
             ▼
 ┌─────────────────────────┐
 │  Fetch All Stocks &     │  Calls Yahoo Finance v8 Chart API for
-│  Calculate              │  258 tickers. Computes 180d SMA,
+│  Calculate              │  260 tickers. Computes 180d SMA,
 │                         │  RSI-14, deviation %, dividend yield,
 │                         │  and ex-dividend dates.
 └───────────┬─────────────┘
@@ -146,9 +146,9 @@ RSI alert  → Bold red if RSI < 30 (momentum oversold)
 
 | Market | Universe | Tickers |
 |---|---|---|
-| 🇺🇸 United States | S&P 500 | ~130 tickers |
-| 🇪🇺 European Markets | Euro Stoxx / Major EU | ~65 tickers |
-| 🇬🇧 United Kingdom | FTSE 100 | ~63 tickers |
+| 🇺🇸 United States | S&P 500 | 130 tickers |
+| 🇪🇺 European Markets | Euro Stoxx / Major EU | 66 tickers |
+| 🇬🇧 United Kingdom | FTSE 100 | 64 tickers |
 
 ---
 
@@ -201,9 +201,9 @@ The full ticker lists are defined at the top of the
 `Fetch All Stocks & Calculate` Code node:
 
 ```javascript
-var usStocks = ['AAPL', 'MSFT', 'AMZN', ...]; // ~130 US tickers
-var euStocks = ['SAP.DE', 'SIE.DE', ...];      // ~65 EU tickers
-var ukStocks = ['SHEL.L', 'AZN.L', ...];       // ~63 UK tickers
+var usStocks = ['AAPL', 'MSFT', 'AMZN', ...]; // 130 US tickers
+var euStocks = ['SAP.DE', 'SIE.DE', ...];      // 66 EU tickers
+var ukStocks = ['SHEL.L', 'AZN.L', ...];       // 64 UK tickers
 ```
 
 Add or remove tickers by editing these arrays directly in the node.
